@@ -1,0 +1,181 @@
+.servicesContainer {
+  padding-top: calc(var(--header-height) + 2rem);
+  background-color: var(--floral-white);
+}
+
+.heroService {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 0 5vw;
+  margin-bottom: 8rem;
+  height: 70vh;
+}
+
+.navArrow {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--gray);
+  transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), color 0.3s;
+}
+
+.navArrow:hover {
+  color: #333;
+  transform: scale(1.2);
+}
+
+.heroImageWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.heroOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 4rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  color: white;
+}
+
+.heroOverlay h2 {
+  color: white;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.heroOverlay p {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.generalServices {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 5vw;
+  margin-bottom: 10rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem;
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardImage {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.cardContent h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--dust-grey);
+  padding-bottom: 1rem;
+}
+
+.cardContent p {
+  line-height: 1.8;
+  color: var(--gray);
+}
+
+.eventsContainer {
+  display: flex;
+  background-color: var(--alabaster-grey);
+  height: 60vh;
+}
+
+.eventsContent {
+  flex: 1;
+  padding: 6rem 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.eventsContent h2 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.eventsContent p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  max-width: 500px;
+}
+
+.eventsImageWrapper {
+  flex: 1.5;
+  position: relative;
+}
+
+.eventsNav {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.eventsNav button {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.eventsNav button:hover {
+  background: white;
+}
+
+.subGalleries {
+  max-width: var(--max-width);
+  margin: 0 auto 6rem;
+  padding: 0 5vw;
+}
+.galleryRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.galleryCard h4 {
+  margin-bottom: 1rem;
+}
+.galleryCard {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 1024px) {
+  .heroService { gap: 1rem; padding: 0 2vw; }
+  .grid { grid-template-columns: 1fr; gap: 3rem; }
+  .eventsContainer { flex-direction: column; height: auto; }
+  .eventsImageWrapper { height: 40vh; }
+}

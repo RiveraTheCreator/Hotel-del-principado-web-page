@@ -1,0 +1,157 @@
+.discoveryContainer {
+  padding-top: var(--header-height);
+  min-height: 100vh;
+}
+
+.heroGallery {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  height: 60vh;
+  margin: 4rem auto;
+  max-width: var(--max-width);
+  padding: 0 5vw;
+}
+
+.gallerySlot {
+  position: relative;
+  width: 30%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.slotCenter {
+  margin-top: 4rem; /* offset the center image */
+}
+
+.gridSection {
+  padding: 8rem 5vw;
+  background-color: var(--floral-white);
+  text-align: center;
+}
+
+.gridTitle {
+  font-size: 3rem;
+  margin-bottom: 4rem;
+}
+
+.circleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.circleBtn {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--dust-grey);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.circleBtn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 100%;
+  height: 100%;
+  background: var(--alabaster-grey);
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: -1;
+}
+
+.circleBtn:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.circleBtn:hover {
+  color: #333;
+  border-color: #333;
+}
+
+/* Overlay Elements */
+.overlayContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  pointer-events: auto; /* allows clicking outside to close */
+}
+
+.infoCard {
+  width: 400px;
+  padding: 4rem;
+  text-align: center;
+  border-radius: 8px;
+  background: rgba(251, 251, 242, 0.85) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  /* The glass-panel class provides the blur */
+}
+
+.infoCard h3 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.infoCard p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid var(--dust-grey);
+  padding: 0.8rem 2rem;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.closeBtn:hover {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+@media (max-width: 768px) {
+  .circleGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .heroGallery {
+    flex-direction: column;
+    height: auto;
+  }
+  .gallerySlot {
+    width: 100%;
+    height: 300px;
+  }
+  .slotCenter { margin-top: 0; }
+}

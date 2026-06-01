@@ -1,0 +1,143 @@
+.roomsContainer {
+  padding-top: calc(var(--header-height) + 4rem);
+  padding-bottom: 6rem;
+  background-color: var(--floral-white);
+}
+
+.pageHeader {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+.pageHeader h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.pageHeader p {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+}
+
+.roomList {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+.roomCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.panelReverse {
+  grid-template-columns: 1fr 1fr; /* Logic handled via order in CSS or just keeping left/right consistent */
+}
+
+.panelReverse .panelLeft {
+  order: 2;
+}
+
+.panelReverse .panelRight {
+  order: 1;
+}
+
+.imgWrap {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+}
+
+.imgWrapSecondary {
+  position: relative;
+  width: 100%;
+  height: 40vh;
+  overflow: hidden;
+}
+
+.thumbGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+}
+.thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 8rem;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.panelRight h2, .panelRight h3 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.panelRight p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.grid3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--alabaster-grey);
+}
+
+.iconWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: white;
+  color: var(--gray);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.iconWrap:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  color: var(--orange);
+}
+
+.bookingPanel {
+  background: var(--alabaster-grey);
+  padding: 4rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .panelReverse .panelLeft { order: 1; }
+  .panelReverse .panelRight { order: 2; }
+  .imgWrap { height: 40vh; }
+  .bookingPanel { padding: 2rem; }
+}

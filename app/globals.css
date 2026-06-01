@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Colors */
+  --floral-white: #fbfbf2;
+  --alabaster-grey: #e5e6e4;
+  --dust-grey: #cfd2cd;
+  --silver: #a6a2a2;
+  --gray: #7f7f7f;
+  --orange: #ee6c4d;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Lato', sans-serif;
+
+  /* Layout */
+  --max-width: 1440px;
+  --header-height: 80px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--floral-white);
+  color: var(--gray);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: #333; /* Darker than gray for contrast, or just keep it variable */
+  font-weight: 400;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Base utility classes */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+.text-orange { color: var(--orange); }
+.bg-orange { background-color: var(--orange); }
+.bg-floral { background-color: var(--floral-white); }
+.bg-alabaster { background-color: var(--alabaster-grey); }
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* Staggered entrance initial states */
+.ag-fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.ag-fade-in {
+  opacity: 0;
+}
+
+/* Antigravity Global Dim State */
+body.ag-dim-active::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body.ag-dim-active.dimmed::after {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Buttons */
+.cta-button {
+  background-color: var(--orange);
+  color: white;
+  padding: 1rem 2.5rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.4s;
+  display: inline-block;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+  background-color: #d6593a;
+}
