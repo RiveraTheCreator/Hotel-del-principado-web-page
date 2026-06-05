@@ -1,6 +1,7 @@
 .servicesContainer {
   padding-top: calc(var(--header-height) + 2rem);
-  background-color: var(--floral-white);
+  background-color: var(--page-background, var(--floral-white));
+  transition: background-color 0.6s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .heroService {

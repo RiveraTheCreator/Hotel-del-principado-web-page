@@ -3,11 +3,22 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Carousel from '@/components/Carousel';
 import { useAntigravityStagger } from '@/hooks/useAntigravity';
+import { useEffect } from 'react';
 import styles from './services.module.css';
 
 export default function Services() {
   useAntigravityStagger('.stagger-service', '.services-grid', 0.2);
   useAntigravityStagger('.fade-up', '.events-section', 0.4);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    // Apply services background (falls back to --services-bg defined in globals)
+    root.style.setProperty('--page-background', getComputedStyle(root).getPropertyValue('--services-bg') || '#d9d9d9');
+    return () => {
+      // Remove the page-specific background so other pages can set their own
+      root.style.removeProperty('--page-background');
+    };
+  }, []);
 
   return (
     <div className={styles.servicesContainer}>
