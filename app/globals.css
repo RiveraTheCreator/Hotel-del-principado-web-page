@@ -4,6 +4,7 @@
   /* Colors */
   --floral-white: #fbfbf2;
   --alabaster-grey: #e5e6e4;
+  --services-bg: #d9d9d9; /* slightly darker grey aligned to palette */
   --dust-grey: #cfd2cd;
   --silver: #a6a2a2;
   --gray: #7f7f7f;
@@ -25,12 +26,13 @@
 }
 
 body {
-  background-color: var(--floral-white);
+  background-color: var(--page-background, var(--floral-white));
   color: var(--gray);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.6s cubic-bezier(0.19, 1, 0.22, 1), color 0.4s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
